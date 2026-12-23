@@ -125,17 +125,17 @@ const num = n => Math.round(n).toLocaleString('es-CL');
 /* ---------- tarjetas ---------- */
 /* ============ [2] TARJETAS ============ */
 const cards = [
-  {lab:'Hoy',            val:D.cards.hoy,   cap:'aún sin carreras',                 color:'var(--pink)'},
-  {lab:'Esta semana',    val:D.cards.semana,cap:'16 al 22 dic',                      color:'var(--blue)'},
-  {lab:'Este mes',       val:D.cards.mes,   cap:D.totals.carreras+' carreras pagadas',color:'var(--teal)'},
-  {lab:'Promedio x carrera', val:D.cards.prom, cap:'neto, ya sin comisión',           color:'var(--purple)'},
-  {lab:'Mejor día',      val:D.cards.mejor, cap:D.cards.mejor_dia,                    color:'var(--orange)'},
-  {lab:'Por hora',       val:D.cards.xhora, cap:'≈ '+num(D.totals.horas)+' h de volante', color:'var(--gold)'}
+  {lab:'Hoy',            val:D.cards.hoy,   cap:'aún sin carreras',                  bg:'linear-gradient(135deg,#FF4D6D,#FF8A5B)'},
+  {lab:'Esta semana',    val:D.cards.semana,cap:'16 al 22 dic',                       bg:'linear-gradient(135deg,#2F6BFF,#00BFA6)'},
+  {lab:'Este mes',       val:D.cards.mes,   cap:D.totals.carreras+' carreras pagadas', bg:'linear-gradient(135deg,#00BFA6,#3DDC97)'},
+  {lab:'Promedio x carrera', val:D.cards.prom, cap:'neto, ya sin comisión',            bg:'linear-gradient(135deg,#8B5CF6,#C084FC)'},
+  {lab:'Mejor día',      val:D.cards.mejor, cap:D.cards.mejor_dia,                    bg:'linear-gradient(135deg,#F97316,#FF8A3D)'},
+  {lab:'Por hora',       val:D.cards.xhora, cap:'≈ '+num(D.totals.horas)+' h de volante', bg:'linear-gradient(135deg,#EC4899,#FF4D6D)'}
 ];
 document.getElementById('cards').innerHTML = cards.map(c => `
-  <div class="card"><div class="band" style="background:${c.color}"></div>
-    <div class="in"><div class="lab">${c.lab}</div>
-      <div class="val">${clp(c.val)}</div><div class="cap">${c.cap}</div></div>
+  <div class="card" style="background:${c.bg}">
+    <div class="lab">${c.lab}</div>
+    <div class="val">${clp(c.val)}</div><div class="cap">${c.cap}</div>
   </div>`).join('');
 
 /* ============ [3] GRÁFICO DÍA ============ */
