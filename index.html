@@ -1,15 +1,33 @@
 <!doctype html>
 <html lang="es">
+<!--
+  =====================================================================
+  PANEL DE DENNI  ·  página única, sin dependencias ni frameworks
+  Todo (estilos, gráficos y datos) vive en este archivo.
+  Para cambiarla, busca estos rótulos:
+    [1] COLORES     -> variables de color, arriba en el <style>
+    [2] TARJETAS    -> las 6 tarjetas de arriba (texto y color)
+    [3] GRÁFICO DÍA -> plata neta por día
+    [4] GRÁFICO HORA-> carreras por hora del día
+    [5] SECTORES    -> ranking de sectores
+    [6] DÍA POR DÍA  -> lista desplegable
+    [7] PIE         -> totales y fecha de actualización
+    [8] DATOS       -> los números, al final del archivo (bloque JSON)
+  =====================================================================
+-->
+
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B1F3A">
 <title>Panel de Denni · jornadas InDrive</title>
 <style>
+  /* [1] COLORES ------------------------------------------------- */
   :root{
     --navy:#0B1F3A; --ink:#111C33; --muted:#5C6B85;
     --pink:#FF4D6D; --blue:#2F6BFF; --teal:#00BFA6; --purple:#8B5CF6; --orange:#FF8A3D; --fuchsia:#EC4899;
   }
+  /* base y fondo ------------------------------------------------- */
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
   body{
@@ -23,17 +41,20 @@
          box-shadow:0 8px 24px rgba(236,72,153,.28)}
   header h1{margin:0;font-size:28px;letter-spacing:.5px;color:#fff;font-weight:900}
   header .sub{margin:6px 0 0;color:#FFE3EC;font-size:15px;font-weight:600}
+  /* [2] TARJETAS -------------------------------------------------- */
   .cards{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:6px}
   .card{border-radius:16px;padding:13px 13px 15px;color:#fff;box-shadow:0 6px 16px rgba(15,23,42,.16)}
   .card .lab{font-size:12.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:rgba(255,255,255,.92)}
   .card .val{font-size:clamp(22px,7.4vw,31px);font-weight:900;margin:5px 0 3px;letter-spacing:-.8px;
              font-variant-numeric:tabular-nums;text-shadow:0 1px 2px rgba(0,0,0,.12)}
   .card .cap{font-size:13.5px;font-weight:600;color:rgba(255,255,255,.92)}
+  /* títulos de sección y cajas ------------------------------------ */
   h2.sec{font-size:15px;letter-spacing:.7px;text-transform:uppercase;color:#fff;
          margin:22px 0 10px;padding:11px 15px;border-radius:12px;font-weight:800;
          box-shadow:0 4px 12px rgba(15,23,42,.14)}
   .box{background:#fff;border-radius:16px;padding:13px 11px 7px;box-shadow:0 3px 12px rgba(15,23,42,.09)}
   svg{display:block;width:100%;height:auto}
+  /* [5] SECTORES --------------------------------------------------- */
   .srow{display:flex;align-items:center;gap:11px;padding:10px 5px;border-bottom:1px solid #EDF1F8}
   .srow:last-child{border-bottom:0}
   .srow .nm{flex:1;min-width:0;font-weight:800;font-size:16px}
@@ -41,6 +62,7 @@
   .srow .amt{font-weight:900;font-size:16.5px;font-variant-numeric:tabular-nums;text-align:right}
   .srow .bar{height:8px;border-radius:5px;background:#EEF2FA;margin-top:6px;overflow:hidden}
   .srow .bar i{display:block;height:100%;border-radius:5px}
+  /* [6] DÍA POR DÍA ------------------------------------------------ */
   details{background:#fff;border-radius:14px;margin-bottom:9px;box-shadow:0 3px 10px rgba(15,23,42,.08);
           overflow:hidden;border-left:7px solid var(--pink)}
   details summary{list-style:none;cursor:pointer;padding:14px;display:flex;align-items:center;gap:10px}
@@ -52,6 +74,7 @@
   details .cell{background:#F5F8FE;border-radius:11px;padding:9px 11px}
   details .cell b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
   details .cell span{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;font-weight:800}
+  /* [7] PIE -------------------------------------------------------- */
   footer{margin-top:20px;background:linear-gradient(135deg,#0B1F3A,#1E3A63);color:#DCE7F7;
          border-radius:16px;padding:16px;box-shadow:0 6px 18px rgba(11,31,58,.22);font-size:14.5px}
   footer b{color:#fff;font-size:16px}
@@ -88,12 +111,19 @@
   <footer id="foot"></footer>
 </div>
 
+<!-- [8] DATOS: los números de la planilla. Este bloque es lo único que se toca al actualizar. -->
+<script type="application/json" id="datos">
+{"actualizado":"2026-12-23 02:01","cards":{"hoy":0,"semana":73695,"mes":336098,"prom":1857,"mejor":31083,"mejor_dia":"03 dic","xhora":1291,"ultimo":12200,"ultimo_dia":"22 dic","ultimo_car":7},"days":[{"fecha":"2026-12-01","dow":"mar","carreras":3,"neto":5417.93,"horas":0.97,"xhora":5605,"cp":0,"cd":1,"km":0.0,"neto_b":5417.93},{"fecha":"2026-12-02","dow":"mié","carreras":15,"neto":27212.01000000001,"horas":15.23,"xhora":1786,"cp":1,"cd":1,"km":0.0,"neto_b":27212.01000000001},{"fecha":"2026-12-03","dow":"jue","carreras":15,"neto":31083.19000000001,"horas":14.78,"xhora":2103,"cp":0,"cd":3,"km":0.0,"neto_b":31083.19000000001},{"fecha":"2026-12-04","dow":"vie","carreras":6,"neto":13745.820000000002,"horas":5.38,"xhora":2553,"cp":0,"cd":1,"km":0.0,"neto_b":13745.820000000002},{"fecha":"2026-12-05","dow":"sáb","carreras":6,"neto":11674.77,"horas":2.83,"xhora":4121,"cp":1,"cd":1,"km":0.0,"neto_b":11674.77},{"fecha":"2026-12-06","dow":"dom","carreras":13,"neto":25656.53,"horas":22.18,"xhora":1157,"cp":0,"cd":0,"km":0.0,"neto_b":25656.53},{"fecha":"2026-12-07","dow":"lun","carreras":9,"neto":16227.579999999998,"horas":23.25,"xhora":698,"cp":1,"cd":1,"km":0.0,"neto_b":16227.579999999998},{"fecha":"2026-12-08","dow":"mar","carreras":4,"neto":7253.030000000001,"horas":1.08,"xhora":6695,"cp":1,"cd":0,"km":0.0,"neto_b":7253.030000000001},{"fecha":"2026-12-09","dow":"mié","carreras":11,"neto":19330.155,"horas":15.35,"xhora":1259,"cp":0,"cd":0,"km":0.0,"neto_b":19330.155},{"fecha":"2026-12-10","dow":"jue","carreras":9,"neto":16289.0,"horas":7.63,"xhora":2134,"cp":0,"cd":1,"km":0.0,"neto_b":16289.0},{"fecha":"2026-12-11","dow":"vie","carreras":8,"neto":14305.090000000002,"horas":14.48,"xhora":988,"cp":1,"cd":0,"km":0.0,"neto_b":14305.090000000002},{"fecha":"2026-12-12","dow":"sáb","carreras":10,"neto":18665.65,"horas":21.12,"xhora":884,"cp":0,"cd":1,"km":0.0,"neto_b":18665.65},{"fecha":"2026-12-13","dow":"dom","carreras":12,"neto":23096.120000000003,"horas":16.4,"xhora":1408,"cp":1,"cd":0,"km":0.0,"neto_b":23096.120000000003},{"fecha":"2026-12-14","dow":"lun","carreras":16,"neto":27404.240000000005,"horas":7.27,"xhora":3771,"cp":1,"cd":0,"km":37.0,"neto_b":21877.240000000005},{"fecha":"2026-12-15","dow":"mar","carreras":3,"neto":5042.17,"horas":0.7,"xhora":7203,"cp":0,"cd":1,"km":0.0,"neto_b":5042.17},{"fecha":"2026-12-16","dow":"mié","carreras":1,"neto":1590.43,"horas":0.0,"xhora":0,"cp":1,"cd":0,"km":0.0,"neto_b":1590.43},{"fecha":"2026-12-17","dow":"jue","carreras":3,"neto":5435.658,"horas":23.05,"xhora":236,"cp":0,"cd":1,"km":0.0,"neto_b":5435.658},{"fecha":"2026-12-18","dow":"vie","carreras":7,"neto":11264.571,"horas":6.23,"xhora":1807,"cp":0,"cd":1,"km":0.0,"neto_b":11264.571},{"fecha":"2026-12-19","dow":"sáb","carreras":6,"neto":11386.0,"horas":13.6,"xhora":837,"cp":2,"cd":0,"km":0.0,"neto_b":11386.0},{"fecha":"2026-12-20","dow":"dom","carreras":11,"neto":20903.688,"horas":23.17,"xhora":902,"cp":0,"cd":0,"km":0.0,"neto_b":20903.688},{"fecha":"2026-12-21","dow":"lun","carreras":6,"neto":10914.68,"horas":23.75,"xhora":460,"cp":0,"cd":0,"km":0.0,"neto_b":10914.68},{"fecha":"2026-12-22","dow":"mar","carreras":7,"neto":12199.644,"horas":1.83,"xhora":6654,"cp":1,"cd":0,"km":0.0,"neto_b":12199.644}],"hourly":[18,15,5,2,0,0,0,0,12,12,1,5,2,4,6,9,13,13,11,5,4,7,16,18],"sectors":[{"sector":"Cancha Rayada","carreras":16,"plata":30725,"promedio":1920,"pct":12.0},{"sector":"Robinson Rojas","carreras":13,"plata":25122,"promedio":1932,"pct":9.8},{"sector":"Pasaje sin nombre","carreras":12,"plata":24046,"promedio":2004,"pct":9.4},{"sector":"Linderos","carreras":11,"plata":21481,"promedio":1953,"pct":8.4},{"sector":"Agustin Marin","carreras":11,"plata":20880,"promedio":1898,"pct":8.1},{"sector":"Rigoberto Letelier","carreras":6,"plata":12137,"promedio":2023,"pct":4.7},{"sector":"Juan De Dios Flores","carreras":5,"plata":9821,"promedio":1964,"pct":3.8},{"sector":"Santiago Arata","carreras":4,"plata":8309,"promedio":2077,"pct":3.2},{"sector":"Fortunato Valencia","carreras":4,"plata":7848,"promedio":1962,"pct":3.1},{"sector":"Rosario Aguirre Bravo","carreras":4,"plata":7549,"promedio":1887,"pct":2.9}],"totals":{"carreras":181,"neto":336098,"bruto":352933,"comision":16833,"horas":260.3,"cp":11,"cd":13,"dias":22}}
+</script>
+
 <script>
-const D = {"actualizado":"2026-12-23 02:01","cards":{"hoy":0,"semana":73695,"mes":336098,"prom":1857,"mejor":31083,"mejor_dia":"03 dic","xhora":1291,"ultimo":12200,"ultimo_dia":"22 dic","ultimo_car":7},"days":[{"fecha":"2026-12-01","dow":"mar","carreras":3,"neto":5417.93,"horas":0.97,"xhora":5605,"cp":0,"cd":1,"km":0.0,"neto_b":5417.93},{"fecha":"2026-12-02","dow":"mié","carreras":15,"neto":27212.01000000001,"horas":15.23,"xhora":1786,"cp":1,"cd":1,"km":0.0,"neto_b":27212.01000000001},{"fecha":"2026-12-03","dow":"jue","carreras":15,"neto":31083.19000000001,"horas":14.78,"xhora":2103,"cp":0,"cd":3,"km":0.0,"neto_b":31083.19000000001},{"fecha":"2026-12-04","dow":"vie","carreras":6,"neto":13745.820000000002,"horas":5.38,"xhora":2553,"cp":0,"cd":1,"km":0.0,"neto_b":13745.820000000002},{"fecha":"2026-12-05","dow":"sáb","carreras":6,"neto":11674.77,"horas":2.83,"xhora":4121,"cp":1,"cd":1,"km":0.0,"neto_b":11674.77},{"fecha":"2026-12-06","dow":"dom","carreras":13,"neto":25656.53,"horas":22.18,"xhora":1157,"cp":0,"cd":0,"km":0.0,"neto_b":25656.53},{"fecha":"2026-12-07","dow":"lun","carreras":9,"neto":16227.579999999998,"horas":23.25,"xhora":698,"cp":1,"cd":1,"km":0.0,"neto_b":16227.579999999998},{"fecha":"2026-12-08","dow":"mar","carreras":4,"neto":7253.030000000001,"horas":1.08,"xhora":6695,"cp":1,"cd":0,"km":0.0,"neto_b":7253.030000000001},{"fecha":"2026-12-09","dow":"mié","carreras":11,"neto":19330.155,"horas":15.35,"xhora":1259,"cp":0,"cd":0,"km":0.0,"neto_b":19330.155},{"fecha":"2026-12-10","dow":"jue","carreras":9,"neto":16289.0,"horas":7.63,"xhora":2134,"cp":0,"cd":1,"km":0.0,"neto_b":16289.0},{"fecha":"2026-12-11","dow":"vie","carreras":8,"neto":14305.090000000002,"horas":14.48,"xhora":988,"cp":1,"cd":0,"km":0.0,"neto_b":14305.090000000002},{"fecha":"2026-12-12","dow":"sáb","carreras":10,"neto":18665.65,"horas":21.12,"xhora":884,"cp":0,"cd":1,"km":0.0,"neto_b":18665.65},{"fecha":"2026-12-13","dow":"dom","carreras":12,"neto":23096.120000000003,"horas":16.4,"xhora":1408,"cp":1,"cd":0,"km":0.0,"neto_b":23096.120000000003},{"fecha":"2026-12-14","dow":"lun","carreras":16,"neto":27404.240000000005,"horas":7.27,"xhora":3771,"cp":1,"cd":0,"km":37.0,"neto_b":21877.240000000005},{"fecha":"2026-12-15","dow":"mar","carreras":3,"neto":5042.17,"horas":0.7,"xhora":7203,"cp":0,"cd":1,"km":0.0,"neto_b":5042.17},{"fecha":"2026-12-16","dow":"mié","carreras":1,"neto":1590.43,"horas":0.0,"xhora":0,"cp":1,"cd":0,"km":0.0,"neto_b":1590.43},{"fecha":"2026-12-17","dow":"jue","carreras":3,"neto":5435.658,"horas":23.05,"xhora":236,"cp":0,"cd":1,"km":0.0,"neto_b":5435.658},{"fecha":"2026-12-18","dow":"vie","carreras":7,"neto":11264.571,"horas":6.23,"xhora":1807,"cp":0,"cd":1,"km":0.0,"neto_b":11264.571},{"fecha":"2026-12-19","dow":"sáb","carreras":6,"neto":11386.0,"horas":13.6,"xhora":837,"cp":2,"cd":0,"km":0.0,"neto_b":11386.0},{"fecha":"2026-12-20","dow":"dom","carreras":11,"neto":20903.688,"horas":23.17,"xhora":902,"cp":0,"cd":0,"km":0.0,"neto_b":20903.688},{"fecha":"2026-12-21","dow":"lun","carreras":6,"neto":10914.68,"horas":23.75,"xhora":460,"cp":0,"cd":0,"km":0.0,"neto_b":10914.68},{"fecha":"2026-12-22","dow":"mar","carreras":7,"neto":12199.644,"horas":1.83,"xhora":6654,"cp":1,"cd":0,"km":0.0,"neto_b":12199.644}],"hourly":[18,15,5,2,0,0,0,0,12,12,1,5,2,4,6,9,13,13,11,5,4,7,16,18],"sectors":[{"sector":"Cancha Rayada","carreras":16,"plata":30725,"promedio":1920,"pct":12.0},{"sector":"Robinson Rojas","carreras":13,"plata":25122,"promedio":1932,"pct":9.8},{"sector":"Pasaje sin nombre","carreras":12,"plata":24046,"promedio":2004,"pct":9.4},{"sector":"Linderos","carreras":11,"plata":21481,"promedio":1953,"pct":8.4},{"sector":"Agustin Marin","carreras":11,"plata":20880,"promedio":1898,"pct":8.1},{"sector":"Rigoberto Letelier","carreras":6,"plata":12137,"promedio":2023,"pct":4.7},{"sector":"Juan De Dios Flores","carreras":5,"plata":9821,"promedio":1964,"pct":3.8},{"sector":"Santiago Arata","carreras":4,"plata":8309,"promedio":2077,"pct":3.2},{"sector":"Fortunato Valencia","carreras":4,"plata":7848,"promedio":1962,"pct":3.1},{"sector":"Rosario Aguirre Bravo","carreras":4,"plata":7549,"promedio":1887,"pct":2.9}],"totals":{"carreras":181,"neto":336098,"bruto":352933,"comision":16833,"horas":260.3,"cp":11,"cd":13,"dias":22}};
+const D = JSON.parse(document.getElementById('datos').textContent);
+/* ---------- formato de números ---------- */
 const clp = n => '$' + Math.round(n).toLocaleString('es-CL');
 const num = n => Math.round(n).toLocaleString('es-CL');
 
 /* ---------- tarjetas ---------- */
+/* ============ [2] TARJETAS ============ */
 const cards = [
   {lab:'Hoy',            val:D.cards.hoy,   cap:'aún sin carreras',                 color:'var(--pink)'},
   {lab:'Esta semana',    val:D.cards.semana,cap:'16 al 22 dic',                      color:'var(--blue)'},
@@ -108,7 +138,7 @@ document.getElementById('cards').innerHTML = cards.map(c => `
       <div class="val">${clp(c.val)}</div><div class="cap">${c.cap}</div></div>
   </div>`).join('');
 
-/* ---------- gráfico: plata por día ---------- */
+/* ============ [3] GRÁFICO DÍA ============ */
 (function(){
   const svg=document.getElementById('cday'), W=360,H=196, L=34,R=8,T=12,B=30;
   const days=D.days, max=Math.max(...days.map(d=>d.neto))*1.08;
@@ -129,7 +159,7 @@ document.getElementById('cards').innerHTML = cards.map(c => `
     +`<text x="${L}" y="${H-2}" font-size="8.5" fill="#8A97AC">día de diciembre</text>`;
 })();
 
-/* ---------- gráfico: carreras por hora ---------- */
+/* ============ [4] GRÁFICO HORA ============ */
 (function(){
   const svg=document.getElementById('chour'), W=360,H=180, L=26,R=8,T=10,B=26;
   const hrs=D.hourly, max=Math.max(...hrs)*1.1;
@@ -150,7 +180,7 @@ document.getElementById('cards').innerHTML = cards.map(c => `
     +`<text x="${L}" y="${H-2}" font-size="8.5" fill="#8A97AC">hora del día</text>`;
 })();
 
-/* ---------- sectores ---------- */
+/* ============ [5] SECTORES ============ */
 (function(){
   const top=D.sectors, max=Math.max(...top.map(s=>s.plata));
   const cols=['#FF4D6D','#2F6BFF','#00BFA6','#8B5CF6','#FF8A3D','#EC4899','#0EA5E9','#22C55E','#F59E0B','#6366F1'];
@@ -163,7 +193,7 @@ document.getElementById('cards').innerHTML = cards.map(c => `
     </div>`).join('');
 })();
 
-/* ---------- día por día ---------- */
+/* ============ [6] DÍA POR DÍA ============ */
 (function(){
   const ds=[...D.days].reverse();
   document.getElementById('days').innerHTML = ds.map(d=>{
@@ -184,12 +214,13 @@ document.getElementById('cards').innerHTML = cards.map(c => `
   }).join('');
 })();
 
-/* ---------- pie ---------- */
+/* ============ [7] PIE ============ */
 document.getElementById('foot').innerHTML = `
   <div>Anotado en la app: <b>${clp(D.totals.bruto)}</b> · comisión: <b>${clp(D.totals.comision)}</b><br>
   Te queda limpio: <b>${clp(D.totals.neto)}</b> en <b>${D.totals.carreras}</b> carreras, <b>${D.totals.dias}</b> días trabajados.</div>
   <div style="margin-top:8px">Cancelaciones: <b>${D.totals.cp}</b> del pasajero · <b>${D.totals.cd}</b> tuyas.</div>
   <div class="upd">Datos de la planilla de jornadas · actualizado ${D.actualizado.replace(' ',' a las ')}</div>`;
 </script>
+
 </body>
 </html>
